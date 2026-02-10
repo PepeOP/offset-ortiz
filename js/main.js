@@ -9,7 +9,20 @@ function carousel() {
     },
     prev() {
       this.current = (this.current - 1 + this.images.length) % this.images.length;
-    }
+    },
+    startX: 0,
+
+startTouch(e) {
+  this.startX = e.changedTouches[0].screenX;
+},
+
+endTouch(e) {
+  const endX = e.changedTouches[0].screenX;
+  const diff = this.startX - endX;
+
+  if (diff > 50) this.next();
+  if (diff < -50) this.prev();
+},
   }
 }
 function servicesModal() {

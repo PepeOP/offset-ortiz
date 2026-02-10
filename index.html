@@ -107,9 +107,9 @@
     class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50"
   >
     <div 
-      class="bg-white max-w-3xl w-full mx-4 rounded-lg p-6 relative"
-      @click.outside="close()"
-    >
+  class="bg-white w-full h-full md:h-auto md:max-w-3xl mx-0 md:mx-4 rounded-none md:rounded-lg p-6 relative"
+  @click.outside="close()"
+>
       <!-- Cerrar -->
       <button 
         @click="close()"
@@ -120,7 +120,11 @@
       <!-- Título -->
       <h3 class="text-3xl font-bold text-center mb-6" x-text="activeService.title"></h3>
       <!-- Carrusel -->
-      <div class="relative overflow-hidden">
+      <div 
+  class="relative overflow-hidden"
+  @touchstart="startTouch($event)"
+  @touchend="endTouch($event)"
+>
         <div 
           class="flex transition-transform duration-500"
           :style="`transform: translateX(-${current * 100}%)`"
@@ -183,6 +187,17 @@
       © 2026 Ilama Offset Ortiz — Impresión & Etiquetas
     </div>
   </footer>
+
+  <a
+  href="https://wa.me/525571864167?text=Hola%20quiero%20una%20cotización"
+  target="_blank"
+  class="fixed bottom-5 right-5 z-50 bg-green-500 text-white p-4 rounded-full shadow-xl hover:bg-green-600 transition flex items-center justify-center"
+  aria-label="WhatsApp"
+>
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M12 2a10 10 0 0 0-8.66 15.07L2 22l5.06-1.32A10 10 0 1 0 12 2zm5.2 14.58c-.22.62-1.28 1.17-1.77 1.24-.45.07-1.03.1-1.66-.1-.38-.12-.86-.28-1.49-.55-2.6-1.12-4.3-3.74-4.43-3.91-.13-.17-1.06-1.4-1.06-2.67s.66-1.9.9-2.16c.22-.25.49-.32.66-.32h.48c.15 0 .36-.06.56.43.22.55.75 1.9.82 2.04.06.13.1.28.02.45-.08.17-.12.28-.24.43-.12.15-.26.34-.37.45-.12.12-.25.25-.11.5.13.25.59.97 1.26 1.57.87.77 1.6 1.01 1.85 1.12.25.12.39.1.53-.06.15-.17.61-.72.77-.97.17-.25.34-.2.56-.12.22.08 1.4.66 1.64.78.25.12.41.18.47.28.06.1.06.58-.16 1.2z"/>
+  </svg>
+</a>
 
   <!-- JS -->
   <script src="js/main.js"></script>
